@@ -146,12 +146,17 @@ html.is-framed :not(input, textarea) { -webkit-user-select: none; user-select: n
 body::before, body::after { content: ''; position: fixed; inset: 0 0 auto; z-index: 2; height: calc(60px + min(72px, 8.5vh)); background: linear-gradient(var(--page) 60px, transparent); pointer-events: none; transition: opacity 200ms ease-out, translate var(--slide); }
 body::after { inset: auto 0 0; z-index: 1; height: calc(min(170px, 20vh) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 82%); opacity: 0.94; }
 /* Safari on iPhone lets the page show through the strip behind its address bar, where nothing fixed can be drawn. It fills that strip with one
-   colour if a real element of that colour, fixed and as wide as the screen, stands on the bottom edge (and is more than 10px high). The soft
-   edge above is a pseudo-element, which does not count. demo.js adds this one, and one for the cart, whose ground is grey. */
-.ground { position: fixed; inset: auto 0 0; z-index: 1; height: 12px; background: var(--page); transition: translate var(--slide); }
-.drawer--cart > .ground { position: absolute; z-index: -1; background: var(--sunken); }
-@media (min-width: 600px) { .drawer--cart > .ground { display: none; } } /* there it comes in from the side */
-@media (max-height: 560px) { body > .ground { display: none; } }
+   colour if it finds a real element of that colour on the bottom edge: fixed, as wide as the screen, more than 10px high, and the topmost thing
+   there, 4px above the edge in the middle. A pseudo-element does not count, and one lying on top hides what is below it from Safari; so this
+   strip lies above the soft edge, within the part of it that is solid white anyway. demo.js adds it, and one for the cart, whose ground is grey.
+   Only there: elsewhere the screen ends where the page does. */
+.ground { display: none; }
+@supports (-webkit-touch-callout: none) {
+  .ground { position: fixed; inset: auto 0 0; z-index: 3; display: block; height: 16px; background: var(--page); pointer-events: none; transition: translate var(--slide); }
+  .drawer--cart > .ground { z-index: -1; background: var(--sunken); }
+  @media (min-width: 600px) { .drawer--cart > .ground { display: none; } } /* there it comes in from the side */
+  @media (max-height: 560px) { body > .ground { display: none; } } /* no soft edge to hide it in */
+}
 body:not(:has(.header.is-docked))::before { opacity: 0; } /* not while the banner is in view */
 @media (min-width: 768px) { body::before { display: none; } } /* the header is a solid bar there */
 @media (max-height: 560px) { body::before, body::after { display: none; } } /* a phone held sideways is too short for them */
@@ -1217,7 +1222,7 @@ body:has(.chips:not([hidden]) + .list) .header::after { bottom: 0; background: v
 .costs .button { width: 100%; min-height: 48px; margin-top: var(--space-4); font-size: var(--text-title); }
 
 /* In place of the bottom bar where one thing comes next: one large red button with the amount */
-.paybar { position: fixed; inset: auto 0 0; z-index: 4; display: grid; max-width: 600px; margin: 0 auto; padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom)); pointer-events: none; }
+.paybar { position: fixed; inset: auto 0 calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 4; display: grid; max-width: 600px; margin: 0 auto; padding: var(--space-3) var(--gutter) 0; pointer-events: none; } /* it stands above the bottom edge, so that Safari finds the strip there (.ground) */
 .paybar > * { pointer-events: auto; }
 .paybar .button { min-height: 56px; box-shadow: 0 8px 20px -8px rgb(143 21 7 / 0.5); font-size: var(--text-title); }
 
