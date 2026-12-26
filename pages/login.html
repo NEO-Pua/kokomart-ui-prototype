@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ログイン | Kokomart デザインデモ</title>
+    <script src="../js/phone.js"></script>
+    <link rel="icon" href="../images/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+JP:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/icons.css" />
+    <link rel="stylesheet" href="../css/parts.css" />
+  </head>
+
+  <!-- Login, a sample. The fields have no names and nothing is sent or kept: js/login.js only remembers that the demo's customer is logged in. -->
+  <body data-frame="plain" data-parent="../index.html">
+    <div class="shop shop--page">
+      <main class="plain entry">
+        <section>
+          <h1>ログイン</h1>
+          <p class="muted">おかえりなさい。</p>
+          <ul class="socials">
+            <li><button class="button button--round button--quiet" data-soon aria-label="LINEで続ける"><svg aria-hidden="true" viewBox="3 3 34 34"><path fill="#4CC764" d="M20 37c9.389 0 17-7.611 17-17S29.389 3 20 3 3 10.611 3 20s7.611 17 17 17Z" /><path fill="#fff" d="M31.337 19.01c0-5.079-5.092-9.21-11.349-9.21-6.257 0-11.348 4.132-11.348 9.21 0 4.553 4.037 8.365 9.491 9.086.37.08.872.244 1 .56.115.287.074.736.037 1.027l-.161.97c-.05.288-.229 1.123.982.613 1.212-.51 6.536-3.849 8.917-6.589 1.645-1.804 2.433-3.634 2.433-5.666l-.002-.001Z" /><path fill="#4CC764" d="M27.562 21.942c.12 0 .217-.096.217-.216v-.806a.218.218 0 0 0-.217-.217h-2.167v-.836h2.167c.12 0 .217-.097.217-.217v-.804a.218.218 0 0 0-.217-.217h-2.167v-.836h2.167c.12 0 .217-.096.217-.217v-.804a.218.218 0 0 0-.217-.217h-3.189a.216.216 0 0 0-.216.217v4.954c0 .12.096.216.216.216h3.189Zm-11.794 0c.12 0 .217-.096.217-.216v-.806a.218.218 0 0 0-.217-.217h-2.166v-3.93a.218.218 0 0 0-.217-.218h-.806a.216.216 0 0 0-.216.217v4.954c0 .12.096.216.216.216h3.19Zm1.919-5.387h-.804a.217.217 0 0 0-.217.217v4.952c0 .12.097.217.217.217h.804c.12 0 .217-.097.217-.217v-4.952a.217.217 0 0 0-.217-.217Zm5.479 0h-.805a.216.216 0 0 0-.217.217v2.942l-2.266-3.06-.017-.022-.001-.001-.013-.014-.004-.003-.012-.01c-.002 0-.004-.003-.006-.004a.042.042 0 0 0-.012-.007l-.006-.005-.012-.006-.006-.003a.064.064 0 0 0-.013-.006l-.008-.002c-.004 0-.008-.003-.012-.004a.019.019 0 0 1-.008-.002l-.013-.003-.01-.001-.01-.001h-.821a.216.216 0 0 0-.217.216v4.954c0 .12.097.216.217.216h.805c.12 0 .217-.096.217-.216v-2.941l2.269 3.064a.208.208 0 0 0 .058.056c.004.004.009.006.014.009l.006.003.01.005.011.005.007.002.015.004h.003a.245.245 0 0 0 .056.007h.8c.12 0 .217-.096.217-.216v-4.954a.216.216 0 0 0-.217-.216v-.003Z" /></svg>LINE</button></li>
+            <li><button class="button button--round button--quiet" data-soon aria-label="Googleで続ける"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1Z" /><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z" /><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84Z" /><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38Z" /></svg>Google</button></li>
+            <li><button class="button button--round button--quiet" data-soon aria-label="WeChatで続ける"><svg aria-hidden="true" viewBox="0 0 1024 1024"><path d="M1023.162182 641.303273c0-143.243636-143.243636-260.910545-306.944-260.910546-168.820364 0-306.944 117.666909-306.944 260.910546s133.003636 260.910545 306.944 260.910545c35.816727 0 71.633455-10.24 107.426909-20.456727l97.210182 56.273454-25.576728-92.090181c71.633455-56.273455 127.883636-127.906909 127.883637-204.637091z m-404.130909-46.056728c-20.456727 0-35.816727-15.36-35.816728-35.816727 0-15.336727 20.456727-35.816727 35.816728-35.816727 25.576727 0 46.056727 15.36 46.056727 35.816727-0.023273 15.36-20.48 35.816727-46.056727 35.816727z m194.397091 0c-15.336727 0-35.816727-15.36-35.816728-35.816727 0-15.336727 20.456727-35.816727 35.816728-35.816727 25.576727 0 46.056727 15.36 46.056727 35.816727 0 15.36-15.36 35.816727-46.056727 35.816727z" fill="#04AE0F" /><path d="M358.097455 104.122182c-199.517091 0-358.120727 133.026909-358.120728 306.967273 0 97.210182 56.273455 179.060364 143.243637 240.453818L107.426909 758.970182l127.906909-61.393455c46.033455 10.24 81.850182 20.456727 127.906909 20.456728h35.816728c-5.12-25.576727-10.216727-51.153455-10.216728-76.730182 0-158.580364 133.003636-286.510545 306.944-286.510546h35.816728C690.641455 211.549091 537.157818 104.122182 358.097455 104.122182z m-112.54691 240.453818c-25.576727 0-56.273455-15.36-56.273454-46.056727 0-25.6 25.6-46.056727 56.273454-46.056728 25.576727 0 46.056727 15.36 46.056728 46.056728-5.12 30.696727-20.456727 46.056727-46.056728 46.056727z m250.693819 0c-25.576727 0-56.273455-15.36-56.273455-46.056727 0-25.6 25.576727-46.056727 56.273455-46.056728 25.576727 0 46.056727 15.36 46.056727 46.056728-0.023273 30.696727-20.48 46.056727-46.056727 46.056727z" fill="#04AE0F" /></svg>WeChat</button></li>
+            <li><button class="button button--round button--quiet" data-soon aria-label="Xで続ける"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.6h3.4l-7.5 8.5L23.5 22h-6.9l-5.4-7-6.2 7H1.6l8-9.1L1 1.6h7.1l4.9 6.4 5.9-6.4Zm-1.2 18.3h1.9L7.1 3.5H5.1l12.6 16.4Z" /></svg>X</button></li>
+          </ul>
+          <p class="or">または</p>
+          <form class="form" autocomplete="off">
+            <label class="field">メールアドレス<input type="email" value="hanako@example.com" required /></label>
+            <label class="field">パスワード<input type="password" value="sample-only" required /></label>
+            <button class="button button--round button--sale">ログイン</button>
+            <a class="entry__help" href="#">パスワードをお忘れですか？</a>
+          </form>
+        </section>
+        <section class="tuck tuck--sale entry__new">
+          <div class="card block">
+            <h2>はじめての方</h2>
+            <p class="muted">注文の追跡・お気に入り・ポイントが使えます。</p>
+            <a class="button button--round button--quiet" href="register.html">新規会員登録</a>
+          </div>
+          <a class="tuck__strip" href="register.html">新規登録で<b class="tuck__offer">10%OFF</b>クーポン<i class="icon icon-arrow"></i></a>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/frame.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/parts.js"></script>
+    <script src="../js/login.js"></script>
+    <script src="../js/demo.js"></script>
+  </body>
+</html>

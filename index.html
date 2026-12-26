@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ホーム | Kokomart デザインデモ</title>
+    <script src="js/phone.js"></script>
+    <link rel="icon" href="images/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+JP:wght@400..900&display=swap" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/icons.css" />
+    <link rel="stylesheet" href="css/parts.css" />
+    <script src="js/cart.js" defer></script>
+    <script src="js/demo.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header__start">
+        <button class="header__menu float" data-drawer="menu" aria-haspopup="dialog" aria-label="メニューを開く"><i class="icon icon-menu"></i></button>
+        <a class="header__logo" href="index.html"><img src="images/brand/logo-live.webp" alt="Kokomart ホーム" width="480" height="110" /></a>
+      </div>
+      <button class="header__language" data-soon aria-label="言語を切り替える"><i class="icon icon-language"></i><i class="icon icon-caret"></i></button>
+      <button class="header__search float" data-screen="search" aria-haspopup="dialog" aria-label="商品・ブランドを検索">
+        <i class="icon icon-search"></i><span class="header__words">麻辣湯</span>
+        <span class="header__submit"><i class="icon icon-search"></i></span>
+      </button>
+      <div class="header__end">
+        <a class="header__login float" href="pages/login.html" aria-label="ログイン / 会員登録"><i class="icon icon-user"></i><span>ログイン</span></a>
+        <div class="header__links">
+          <a href="#" aria-label="お気に入り" title="お気に入り"><i class="icon icon-heart"></i></a>
+          <button class="header__cart" data-drawer="cart" aria-haspopup="dialog" aria-label="カート" title="カート"><i class="icon icon-cart"></i><span class="count"></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shop">
+
+      <!-- Hero banner: it stays still while the sheet slides over it -->
+      <section class="hero" aria-label="キャンペーン">
+        <div class="hero__track">
+          <a class="hero__slide" href="pages/products.html" style="background-image: url(images/banners/hero-free-shipping.webp)"><img src="images/banners/hero-free-shipping.webp" width="1600" height="800" alt="ご注文合計4,980円以上で送料無料。常温便と冷凍便は別送" fetchpriority="high" /></a>
+          <a class="hero__slide" href="pages/register.html" style="background-image: url(images/banners/hero-first-order.webp)"><img src="images/banners/hero-first-order.webp" width="1600" height="800" alt="新規ユーザー限定、初回登録で10%OFF" /></a>
+          <a class="hero__slide" href="#" style="background-image: url(images/banners/hero-refer-a-friend.webp)"><img src="images/banners/hero-refer-a-friend.webp" width="1600" height="800" alt="友達紹介キャンペーン。友達の注文完了後、あなたも友達も300ポイント獲得" /></a>
+        </div>
+      </section>
+
+      <!-- Bottom sheet: the rest of the page -->
+      <main class="sheet">
+        <div class="hero__dots"><i class="is-on"></i><i></i><i></i></div>
+        <h1 class="visually-hidden">Kokomart ホーム</h1>
+
+        <nav class="rail" aria-label="カテゴリ">
+          <a class="category--hotpot" href="pages/products.html?category=hotpot"><img src="images/categories/hotpot.webp" alt="" width="200" height="200" />火鍋</a>
+          <a class="category--noodles" href="pages/products.html?category=noodles"><img src="images/categories/noodles.webp" alt="" width="200" height="200" />米・麺類</a>
+          <a class="category--seasoning" href="pages/products.html?category=seasoning"><img src="images/categories/seasoning.webp" alt="" width="200" height="200" />調味料</a>
+          <a class="category--frozen" href="pages/products.html?category=frozen"><img src="images/categories/frozen.webp" alt="" width="200" height="200" />冷蔵・冷凍</a>
+          <a class="category--snacks" href="pages/products.html?category=snacks"><img src="images/categories/snacks.webp" alt="" width="200" height="200" />お菓子</a>
+          <a class="category--pantry" href="pages/products.html?category=pantry"><img src="images/categories/pantry.webp" alt="" width="200" height="200" />乾物・油</a>
+          <a class="category--drinks" href="pages/products.html?category=drinks"><img src="images/categories/drinks.webp" alt="" width="200" height="200" />飲み物</a>
+          <a class="category--bar-snacks" href="pages/products.html?category=bar-snacks"><img src="images/categories/bar-snacks.webp" alt="" width="200" height="200" />おつまみ</a>
+          <a class="category--tofu" href="pages/products.html?category=tofu"><img src="images/categories/tofu.webp" alt="" width="200" height="200" />豆製品</a>
+          <a class="category--breakfast" href="pages/products.html?category=breakfast"><img src="images/categories/breakfast.webp" alt="" width="200" height="200" />朝ごはん</a>
+        </nav>
+
+        <div class="sheet__cards">
+          <!-- Sale -->
+          <section class="sheet__sale tuck tuck--sale">
+            <div class="card card--red">
+              <h2><a class="card__head" href="pages/products.html?list=sale"><span>セール</span><span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+              <div class="swipe">
+                <ul class="products products--sale swipe__track">
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/taro-milk-tea.webp" alt="" width="560" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="香飄飄 タロイモミルクティーをカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=taro-milk-tea">香飄飄 タロイモミルクティー</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥196</span><s class="price-was">¥218</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/crab-sunflower-seeds.webp" alt="" width="560" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="甘源 カニ卵風味ひまわりの種をカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=crab-sunflower-seeds">甘源 カニ卵風味ひまわりの種</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥178</span><s class="price-was">¥198</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/breakfast-biscuits.webp" alt="" width="506" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="嘉士利 朝食ビスケット（プレーン）をカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=breakfast-biscuits">嘉士利 朝食ビスケット（プレーン）</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥168</span><s class="price-was">¥187</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/lily-lotus-porridge.webp" alt="" width="560" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="娃哈哈 百合蓮子粥をカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=lily-lotus-porridge">娃哈哈 百合蓮子粥</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥205</span><s class="price-was">¥228</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/milk-tea.webp" alt="" width="560" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="香飄飄 ミルクティー（オリジナル）をカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=milk-tea">香飄飄 ミルクティー（オリジナル）</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥196</span><s class="price-was">¥218</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/potato-sticks.webp" alt="" width="560" height="495" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="呀土豆 ポテトスティックをカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=potato-sticks">呀土豆 ポテトスティック</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥331</span><s class="price-was">¥368</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/milk-biscuits.webp" alt="" width="560" height="520" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <p class="product__chips"><span class="badge badge--low">あと4点</span></p>
+                      <button class="round round--add" aria-label="嘉士利 朝食ビスケット（ミルク）をカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=milk-biscuits">嘉士利 朝食ビスケット（ミルク）</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥168</span><s class="price-was">¥187</s></p>
+                    </div>
+                  </li>
+                  <li class="product">
+                    <div class="tile">
+                      <img src="images/products/wheat-milk-tea.webp" alt="" width="560" height="560" />
+                      <span class="pill pill--sale">10%OFF</span>
+                      <button class="round round--add" aria-label="香飄飄 麦風味ミルクティーをカートに追加"><i class="icon icon-cart"></i></button>
+                    </div>
+                    <div class="product__text">
+                      <h3 class="product__name"><a href="pages/product.html?id=wheat-milk-tea">香飄飄 麦風味ミルクティー</a></h3>
+                      <p class="product__price"><span class="price price--sale">¥196</span><s class="price-was">¥218</s></p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- Sample offer: both amounts wait for the store's real one -->
+            <a class="tuck__strip" href="pages/products.html?list=sale"><b class="tuck__offer">2,000円OFF</b>4,000円以上のご注文で<i class="icon icon-arrow"></i></a>
+          </section>
+
+          <!-- Packages. --tone is a colour taken from the banner image. One card holds everything: the banner, up to six products,
+               the name and the price. The whole card is the link. The sets are swiped left and right.
+               The second and third card are samples of a set of three and of two; their own pages still list the live store's contents. -->
+          <section class="sheet__package packages" aria-label="パッケージセット">
+            <h2><a class="card__head" href="pages/packages.html">パッケージセット<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <div class="swipe">
+              <ul class="packages__track swipe__track">
+                <li class="card package" style="--tone: #2f5233">
+                  <img src="images/banners/package-students.webp" width="1200" height="800" alt="留学生厳選セット。ひとり暮らしでも、ちゃんと食べよう" />
+                  <ul class="package__goods" aria-label="セットの中身">
+                    <li class="tile"><img src="images/products/spicy-beef-noodles.webp" alt="康師傅 香辣牛肉風味即席麺（5食入り）" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/tomato-malatang.webp" alt="楊國福 マーラータン（トマト味）" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/laoganma-chili-oil.webp" alt="老干媽 豆豉入りラー油" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/pickled-cowpeas.webp" alt="吉香居 唐辛子風味ささげ漬け" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/pork-sausage.webp" alt="対青 豚肉ソーセージ" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/seasoned-egg.webp" alt="神丹 味付卵 調理済" loading="lazy" /></li>
+                  </ul>
+                  <div class="package__offer">
+                    <h3 class="package__name"><a href="pages/package.html?set=students">留学生<wbr />厳選セット</a></h3>
+                    <p class="package__price"><span class="price">¥4,980</span><s>¥5,526</s><span>16点セット</span></p>
+                    <span class="round"><i class="icon icon-arrow"></i></span>
+                  </div>
+                </li>
+                <li class="card package" style="--tone: #54331f">
+                  <img src="images/banners/package-late-night.webp" width="1200" height="800" alt="深夜残業 補給ステーション。おいしくて、残業もがんばれる！" />
+                  <ul class="package__goods" aria-label="セットの中身">
+                    <li class="tile"><img src="images/products/shrimp-cup-noodles.webp" alt="康師傅 エビ・かまぼこ風味カップ麺" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/red-bull.webp" alt="レッドブル" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/buldak-noodles.webp" alt="三養 ブルダック炒め麺" loading="lazy" /></li>
+                  </ul>
+                  <div class="package__offer">
+                    <h3 class="package__name"><a href="pages/package.html?set=late-night">夜ふかし作業の<wbr />おともセット</a></h3>
+                    <p class="package__price"><span class="price">¥4,980</span><s>¥5,543</s><span>3点セット</span></p>
+                    <span class="round"><i class="icon icon-arrow"></i></span>
+                  </div>
+                </li>
+                <li class="card package" style="--tone: #8a4516">
+                  <img src="images/banners/package-weekend.webp" width="1200" height="800" alt="週末おやつギフト。おいしいおやつで、週末をもっと幸せに！" />
+                  <ul class="package__goods" aria-label="セットの中身">
+                    <li class="tile"><img src="images/products/shrimp-snack.webp" alt="愛尚 ミミえび味スナック" loading="lazy" /></li>
+                    <li class="tile"><img src="images/products/lemon-ice-tea.webp" alt="康師傅 氷紅茶 1L" loading="lazy" /></li>
+                  </ul>
+                  <div class="package__offer">
+                    <h3 class="package__name"><a href="pages/package.html?set=weekend">週末の映画・<wbr />ドラマ鑑賞セット</a></h3>
+                    <p class="package__price"><span class="price">¥4,980</span><s>¥5,764</s><span>2点セット</span></p>
+                    <span class="round"><i class="icon icon-arrow"></i></span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Popular: in ranking order -->
+          <section class="sheet__popular card card--yellow">
+            <h2><a class="card__head" href="pages/products.html?list=ranking">人気ランキング<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <div class="swipe">
+              <ul class="products products--popular swipe__track">
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/duck-feet.webp" alt="" width="560" height="560" />
+                    <span class="pill pill--rank">1位</span>
+                    <button class="round round--add" aria-label="客家土楼 アヒルの足の漬けをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=duck-feet">客家土楼 アヒルの足の漬け</a></h3>
+                    <p class="product__price"><span class="price">¥168</span></p>
+                    <p class="product__facts"><span>月100点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/konjac-spicy.webp" alt="" width="560" height="560" />
+                    <span class="pill pill--rank">2位</span>
+                    <button class="round round--add" aria-label="衛龍 こんにゃくスナック（ピリ辛）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=konjac-spicy">衛龍 こんにゃくスナック（ピリ辛）</a></h3>
+                    <p class="product__price"><span class="price">¥49〜</span></p>
+                    <p class="product__facts"><span>月100点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/konjac-sesame.webp" alt="" width="1000" height="1000" />
+                    <span class="pill pill--rank">3位</span>
+                    <button class="round round--add" aria-label="衛龍 ごまだれ風味こんにゃくスナックをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=konjac-sesame">衛龍 ごまだれ風味こんにゃくスナック</a></h3>
+                    <p class="product__price"><span class="price">¥54〜</span></p>
+                    <p class="product__facts"><span>月100点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/tofu-snack.webp" alt="" width="966" height="965" />
+                    <span class="pill pill--rank">4位</span>
+                    <button class="round round--add" aria-label="勁仔 厚豆干（醤香味）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=tofu-snack">勁仔 厚豆干（醤香味）</a></h3>
+                    <p class="product__price"><span class="price">¥60〜</span></p>
+                    <p class="product__facts"><span>月100点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/konjac-hot-sour.webp" alt="" width="560" height="560" loading="lazy" />
+                    <span class="pill pill--rank">5位</span>
+                    <button class="round round--add" aria-label="衛龍 辛口ベジトリップ風スナックをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=konjac-hot-sour">衛龍 辛口ベジトリップ風スナック</a></h3>
+                    <p class="product__price"><span class="price">¥54〜</span></p>
+                    <p class="product__facts"><span>月50点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/seasoned-egg.webp" alt="" width="500" height="500" loading="lazy" />
+                    <span class="pill pill--rank">6位</span>
+                    <p class="product__chips"><span class="badge badge--low">あと1点</span></p>
+                    <button class="round round--add" aria-label="神丹 味付卵 調理済をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=seasoned-egg">神丹 味付卵 調理済</a></h3>
+                    <p class="product__price"><span class="price">¥89</span></p>
+                    <p class="product__facts"><span>月50点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/black-corn.webp" alt="" width="559" height="560" loading="lazy" />
+                    <span class="pill pill--rank">7位</span>
+                    <button class="round round--add" aria-label="生友 モチとうもろこし（黒）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=black-corn">生友 モチとうもろこし（黒）</a></h3>
+                    <p class="product__price"><span class="price">¥186</span></p>
+                    <p class="product__facts"><span>月50点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/pork-sausage.webp" alt="" width="560" height="560" loading="lazy" />
+                    <span class="pill pill--rank">8位</span>
+                    <button class="round round--add" aria-label="対青 豚肉ソーセージをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=pork-sausage">対青 豚肉ソーセージ</a></h3>
+                    <p class="product__price"><span class="price">¥190</span></p>
+                    <p class="product__facts"><span>月50点以上販売</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/vegan-beef-strips.webp" alt="" width="640" height="640" loading="lazy" />
+                    <span class="pill pill--rank">9位</span>
+                    <p class="product__chips"><span class="badge badge--low">あと5点</span></p>
+                    <button class="round round--add" aria-label="勁仔 素肉スナック（辛口ビーフ風味）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=vegan-beef-strips">勁仔 素肉スナック（辛口ビーフ風味）</a></h3>
+                    <p class="product__price"><span class="price">¥54〜</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/braised-beef-noodles.webp" alt="" width="629" height="606" loading="lazy" />
+                    <span class="pill pill--rank">10位</span>
+                    <button class="round round--add" aria-label="康師傅 紅焼牛肉風味即席麺（5食入り）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=braised-beef-noodles">康師傅 紅焼牛肉風味即席麺（5食入り）</a></h3>
+                    <p class="product__price"><span class="price">¥698</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/gluten-sticks.webp" alt="" width="560" height="560" loading="lazy" />
+                    <span class="pill pill--rank">11位</span>
+                    <button class="round round--add" aria-label="小馬哥 ラーティアオ（面筋）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=gluten-sticks">小馬哥 ラーティアオ（面筋）</a></h3>
+                    <p class="product__price"><span class="price">¥145〜</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/want-want-milk.webp" alt="" width="560" height="560" loading="lazy" />
+                    <span class="pill pill--rank">12位</span>
+                    <button class="round round--add" aria-label="旺仔ミルク 245mlをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=want-want-milk">旺仔ミルク 245ml</a></h3>
+                    <p class="product__price"><span class="price">¥249</span></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- New arrivals: nobody knows these yet, so the cards say what they taste like -->
+          <section class="sheet__new card card--apricot">
+            <h2><a class="card__head" href="pages/products.html?list=new">新着商品<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <div class="swipe">
+              <ul class="products products--new swipe__track">
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/shepherds-purse-dumplings.webp" alt="" width="560" height="560" />
+                    <p class="product__chips"><span class="badge badge--cold">冷凍</span></p>
+                    <button class="round round--add" aria-label="日日 ナズナと豚肉の餃子をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=shepherds-purse-dumplings">日日 ナズナと豚肉の餃子</a></h3>
+                      <p class="product__copy">豚肉の旨みとナズナの風味が楽しめる、具だくさんの中華餃子！</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥780</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/koshihikari-rice.webp" alt="" width="560" height="560" />
+                    <p class="product__chips"><span class="badge badge--low">あと3点</span></p>
+                    <button class="round round--add" aria-label="富山県産 コシヒカリ 5kgをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=koshihikari-rice">富山県産 コシヒカリ 5kg</a></h3>
+                      <p class="product__copy">富山の自然が育んだ、甘みと旨み。毎日の食卓においしいコシヒカリ。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥3,580</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/egg-rolls.webp" alt="" width="560" height="560" />
+                    <button class="round round--add" aria-label="香港風エッグロール 240gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=egg-rolls">香港風エッグロール 240g</a></h3>
+                      <p class="product__copy">サクサク、軽やかな食感がたまらない！香港で親しまれている、バターの風味豊かな伝統菓子。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥558</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/white-tea.webp" alt="" width="544" height="560" />
+                    <button class="round round--add" aria-label="東方樹葉 陳皮白茶 500mlをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=white-tea">東方樹葉 陳皮白茶 500ml</a></h3>
+                      <p class="product__copy">白茶のまろやかな味わいと、陳皮の爽やかな香り。すっきり楽しめる中国生まれの無糖茶ドリンク。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥248</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/millet-pancakes.webp" alt="" width="560" height="560" />
+                    <button class="round round--add" aria-label="長有 小米入り中華薄焼き煎餅をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=millet-pancakes">長有 小米入り中華薄焼き煎餅</a></h3>
+                      <p class="product__copy">野菜やお肉をくるっと巻いて楽しむ！小米の素朴な風味が広がる、中国の伝統的な薄焼き煎餅。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥498</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/hawthorn-juice.webp" alt="" width="548" height="560" />
+                    <button class="round round--add" aria-label="開衛 野生サンザシジュース 280gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=hawthorn-juice">開衛 野生サンザシジュース 280g</a></h3>
+                      <p class="product__copy">甘酸っぱいサンザシの風味がぎゅっと詰まった一杯！食事のお供や、火鍋・焼肉と一緒に楽しめる中国で人気の果汁飲料。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥258</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/century-eggs.webp" alt="" width="560" height="560" />
+                    <button class="round round--add" aria-label="台湾産 ピータン（松花蛋）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=century-eggs">台湾産 ピータン（松花蛋）</a></h3>
+                      <p class="product__copy">台湾で親しまれている伝統食材！独特の風味と濃厚な味わいが楽しめる、本格ピータン。</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥540</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/quail-eggs.webp" alt="" width="560" height="560" />
+                    <button class="round round--add" aria-label="媽媽抱 塩焗風味うずらの卵 120gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <div>
+                      <h3 class="product__name"><a href="pages/product.html?id=quail-eggs">媽媽抱 塩焗風味うずらの卵 120g</a></h3>
+                      <p class="product__copy">塩焗風味が楽しめる、ひと口サイズのうずらの卵。ほどよい塩味と豊かな風味で、おやつやおつまみにぴったり！</p>
+                    </div>
+                    <p class="product__price"><span class="price">¥328</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/spicy-quail-eggs.webp" alt="" width="640" height="640" loading="lazy" />
+                    <button class="round round--add" aria-label="媽媽抱 ピリ辛味うずらの卵 120gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=spicy-quail-eggs">媽媽抱 ピリ辛味うずらの卵 120g</a></h3>
+                    <p class="product__price"><span class="price">¥328</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/five-spice-quail-eggs.webp" alt="" width="640" height="640" loading="lazy" />
+                    <button class="round round--add" aria-label="媽媽抱 五香味うずらの煮卵 120gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=five-spice-quail-eggs">媽媽抱 五香味うずらの煮卵 120g</a></h3>
+                    <p class="product__price"><span class="price">¥328</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/dried-duck-neck.webp" alt="" width="640" height="640" loading="lazy" />
+                    <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと2点</span></p>
+                    <button class="round round--add" aria-label="森俊食品 干し鴨ネック（麻辣味）をカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=dried-duck-neck">森俊食品 干し鴨ネック（麻辣味）</a></h3>
+                    <p class="product__price"><span class="price">¥880</span></p>
+                  </div>
+                </li>
+                <li class="product">
+                  <div class="tile">
+                    <img src="images/products/chinese-cabbage-pickles.webp" alt="" width="640" height="640" loading="lazy" />
+                    <button class="round round--add" aria-label="張麻屯 東北風白菜漬け 500gをカートに追加"><i class="icon icon-cart"></i></button>
+                  </div>
+                  <div class="product__text">
+                    <h3 class="product__name"><a href="pages/product.html?id=chinese-cabbage-pickles">張麻屯 東北風白菜漬け 500g</a></h3>
+                    <p class="product__price"><span class="price">¥278</span></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Categories: the name and the number of products, with one product photo on a white plate -->
+          <section class="sheet__categories card">
+            <h2><a class="card__head" href="pages/products.html">カテゴリーから探す<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <ul class="categories">
+              <li class="category category--snacks">
+                <img class="category__art" src="images/products/white-rabbit-candy.webp" alt="" width="560" height="560" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=snacks">お菓子・スナック</a></h3>
+                <p class="category__count">130点の商品</p>
+              </li>
+              <li class="category category--noodles">
+                <img class="category__art" src="images/products/braised-beef-noodles.webp" alt="" width="629" height="606" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=noodles">米・麺類</a></h3>
+                <p class="category__count">75点の商品</p>
+              </li>
+              <li class="category category--seasoning">
+                <img class="category__art" src="images/products/laoganma-chili-oil.webp" alt="" width="560" height="560" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=seasoning">調味料・ソース</a></h3>
+                <p class="category__count">90点の商品</p>
+              </li>
+              <li class="category category--drinks">
+                <img class="category__art" src="images/products/want-want-milk.webp" alt="" width="560" height="560" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=drinks">飲み物</a></h3>
+                <p class="category__count">41点の商品</p>
+              </li>
+              <li class="category category--frozen">
+                <img class="category__art" src="images/products/scallion-pancakes.webp" alt="" width="784" height="784" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=frozen">冷蔵・冷凍</a></h3>
+                <p class="category__count">70点の商品</p>
+              </li>
+              <li class="category category--hotpot">
+                <img class="category__art" src="images/products/seafood-balls.webp" alt="" width="560" height="560" loading="lazy" />
+                <h3 class="category__name"><a href="pages/products.html?category=hotpot">火鍋</a></h3>
+                <p class="category__count">45点の商品</p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Brands: one card per brand, in its colour. --tone is the colour, --on the text on it, --title the name, --letters how long the name is.
+               A brand with an image of its own shows it whole beside the name (.brand--image, --ratio is the image's width / height); without one, the name is set large.
+               The number of products (in stock) decides the layout, which parts.css finds out by itself: one or two are whole product cards, of three the first is one,
+               and four are photos with a price. More than four are never shown. Full product cards carry .product__text, the others only their name for screen readers. -->
+          <section class="sheet__brands">
+            <h2><a class="card__head" href="#">おすすめブランド<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <div class="marks" role="group" aria-label="ブランドを選ぶ">
+              <button class="mark" aria-pressed="true" style="--tone: #c4121a; --letters: 3"><span>海底撈</span></button>
+              <button class="mark mark--image" aria-pressed="false" style="--tone: #211a1a; --letters: 4"><span><img src="images/brands/sichuanyinxiang.webp" alt="四川印象" width="69" height="69" loading="lazy" /></span></button>
+              <button class="mark mark--image" aria-pressed="false" style="--tone: #a8121c; --title: #ffe04a; --letters: 3"><span><img src="images/brands/wanglaoji.png" alt="王老吉" width="512" height="512" loading="lazy" /></span></button>
+              <button class="mark" aria-pressed="false" style="--tone: #0b64b0; --letters: 3"><span>大白兎</span></button>
+              <button class="mark" aria-pressed="false" style="--tone: #5a2a8a; --letters: 3"><span>康師傅</span></button>
+              <button class="mark" aria-pressed="false" style="--tone: #f6dfb9; --on: #121212; --title: #c4121a; --letters: 2"><span>衛龍</span></button>
+              <button class="mark" aria-pressed="false" style="--tone: #c8400a; --letters: 2"><span>勁仔</span></button>
+              <button class="mark" aria-pressed="false" style="--tone: #1d7a34; --letters: 3"><span>吉香居</span></button>
+            </div>
+            <div class="swipe">
+              <ul class="brands swipe__track">
+                <li class="brand is-open" style="--tone: #c4121a; --letters: 3">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E6%B5%B7%E5%BA%95%E6%92%88">海底撈</a></h3>
+                      </div>
+                      <p class="brand__line">人気火鍋店の味を、おうちで</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/haidilao-mushroom-hot-pot-base.webp" alt="" loading="lazy" />
+                          <span class="pill">¥438</span>
+                          <button class="round round--add" aria-label="海底撈 鍋の素 キノコスープ（きのこ鍋調味料）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=haidilao-mushroom-hot-pot-base"><span class="visually-hidden">海底撈 鍋の素 キノコスープ（きのこ鍋調味料）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/sweet-potato-noodles.webp" alt="" loading="lazy" />
+                          <span class="pill">¥249</span>
+                          <button class="round round--add" aria-label="海底撈 極太さつまいも春雨をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=sweet-potato-noodles"><span class="visually-hidden">海底撈 極太さつまいも春雨</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/haidilao-clear-broth-hot-pot-base-150g.webp" alt="" loading="lazy" />
+                          <span class="pill">¥385</span>
+                          <button class="round round--add" aria-label="海底撈 清湯スープ 火鍋の素をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=haidilao-clear-broth-hot-pot-base-150g"><span class="visually-hidden">海底撈 清湯スープ 火鍋の素</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/haidilao-hot-pot-dipping-sauce-peanut-sesame.webp" alt="" loading="lazy" />
+                          <span class="pill">¥249</span>
+                          <button class="round round--add" aria-label="海底撈 火鍋つけだれ（ピーナッツ・ごま風味）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=haidilao-hot-pot-dipping-sauce-peanut-sesame"><span class="visually-hidden">海底撈 火鍋つけだれ（ピーナッツ・ごま風味）</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">18商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand brand--image" style="--tone: #211a1a; --letters: 4; --ratio: 1">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <span class="brand__image"><img src="images/brands/sichuanyinxiang.webp" alt="" width="69" height="69" loading="lazy" /></span>
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E5%9B%9B%E5%B7%9D%E5%8D%B0%E8%B1%A1">四川印象</a></h3>
+                      </div>
+                      <p class="brand__line">埼玉・川口で手作りする、四川の味</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/sichuan-yinxiang-mala-sausage-500g.webp" alt="" loading="lazy" />
+                          <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと2点</span></p>
+                          <button class="round round--add" aria-label="四川印象 麻辣腸詰 国内生産（手作り）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <div class="product__text">
+                          <div>
+                            <h4 class="product__name"><a href="pages/product.html?id=sichuan-yinxiang-mala-sausage-500g"><span class="visually-hidden">四川印象 </span>麻辣腸詰 国内生産（手作り）</a></h4>
+                            <p class="product__copy">花椒のしびれと唐辛子の辛さ、肉の旨みが重なる日本国内手作りの麻辣腸詰。</p>
+                          </div>
+                          <p class="product__price"><span class="price">¥2,955</span></p>
+                        </div>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/sichuan-yinxiang-cantonese-sausage-500g.webp" alt="" loading="lazy" />
+                          <span class="pill">¥3,588</span>
+                          <p class="product__chips"><span class="badge badge--cold">冷凍</span></p>
+                          <button class="round round--add" aria-label="四川印象 広式臘腸 広式腸詰 国内生産（手作り）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=sichuan-yinxiang-cantonese-sausage-500g"><span class="visually-hidden">四川印象 広式臘腸 広式腸詰 国内生産（手作り）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/sichuan-yinxiang-pork-with-preserved-mustard-greens.webp" alt="" loading="lazy" />
+                          <span class="pill">¥1,425</span>
+                          <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと4点</span></p>
+                          <button class="round round--add" aria-label="四川印象 豚バラ肉の梅菜蒸し 国内生産をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=sichuan-yinxiang-pork-with-preserved-mustard-greens"><span class="visually-hidden">四川印象 豚バラ肉の梅菜蒸し 国内生産</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">3商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand brand--image" style="--tone: #a8121c; --title: #ffe04a; --letters: 3; --ratio: 1">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <span class="brand__image"><img src="images/brands/wanglaoji.png" alt="" width="512" height="512" loading="lazy" /></span>
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E7%8E%8B%E8%80%81%E5%90%89">王老吉</a></h3>
+                      </div>
+                      <p class="brand__line">中国で親しまれるハーブティー</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/herbal-tea.webp" alt="" loading="lazy" />
+                          <button class="round round--add" aria-label="王老吉 涼茶をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <div class="product__text">
+                          <div>
+                            <h4 class="product__name"><a href="pages/product.html?id=herbal-tea"><span class="visually-hidden">王老吉 </span>涼茶</a></h4>
+                            <p class="product__copy">中国健康ソフトドリンク 伝統涼茶</p>
+                          </div>
+                          <p class="product__price"><span class="price">¥146</span></p>
+                        </div>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/wanglaoji-herbal-tea-large-bottle.webp" alt="" loading="lazy" />
+                          <button class="round round--add" aria-label="王老吉 ワンラオジーをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <div class="product__text">
+                          <div>
+                            <h4 class="product__name"><a href="pages/product.html?id=wanglaoji-herbal-tea-large-bottle"><span class="visually-hidden">王老吉 </span>ワンラオジー</a></h4>
+                            <p class="product__copy">すっきりとした甘みとハーブの風味を楽しめる大容量の涼茶。</p>
+                          </div>
+                          <p class="product__price"><span class="price">¥510</span></p>
+                        </div>
+                      </li>
+                    </ul>
+                    <p class="brand__all">2商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand" style="--tone: #0b64b0; --letters: 3">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E5%A4%A7%E7%99%BD%E5%85%8E">大白兎</a></h3>
+                      </div>
+                      <p class="brand__line">なつかしい甘さのミルクキャンディー</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/white-rabbit-candy.webp" alt="" loading="lazy" />
+                          <button class="round round--add" aria-label="大白兎 ミルクキャンディーをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <div class="product__text">
+                          <div>
+                            <h4 class="product__name"><a href="pages/product.html?id=white-rabbit-candy"><span class="visually-hidden">大白兎 </span>ミルクキャンディー</a></h4>
+                            <p class="product__copy">ミルクキャンディーの味わいを手軽に楽しめる、大白兎の中国スナック。</p>
+                          </div>
+                          <p class="product__price"><span class="price">¥358</span></p>
+                        </div>
+                      </li>
+                    </ul>
+                    <p class="brand__all">ブランドを見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand" style="--tone: #5a2a8a; --letters: 3">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E5%BA%B7%E5%B8%AB%E5%82%85">康師傅</a></h3>
+                      </div>
+                      <p class="brand__line">中国で定番のインスタント麺</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/kangshifu-kong-pickled-mustard-instant-noodles-5-pack.webp" alt="" loading="lazy" />
+                          <span class="pill">¥698</span>
+                          <button class="round round--add" aria-label="康師傅 酸菜牛肉風味即席麺（5食入り）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=kangshifu-kong-pickled-mustard-instant-noodles-5-pack"><span class="visually-hidden">康師傅 酸菜牛肉風味即席麺（5食入り）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/braised-beef-noodles.webp" alt="" loading="lazy" />
+                          <span class="pill">¥698</span>
+                          <button class="round round--add" aria-label="康師傅 紅焼牛肉風味即席麺（5食入り）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=braised-beef-noodles"><span class="visually-hidden">康師傅 紅焼牛肉風味即席麺（5食入り）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/master-kong-mushroom-chicken-noodles.webp" alt="" loading="lazy" />
+                          <span class="pill">¥698</span>
+                          <button class="round round--add" aria-label="康師傅 椎茸と鶏の煮込み風味即席麺（5食入り）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=master-kong-mushroom-chicken-noodles"><span class="visually-hidden">康師傅 椎茸と鶏の煮込み風味即席麺（5食入り）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/lemon-ice-tea.webp" alt="" loading="lazy" />
+                          <span class="pill">¥318</span>
+                          <button class="round round--add" aria-label="康師傅 氷紅茶 1Lをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=lemon-ice-tea"><span class="visually-hidden">康師傅 氷紅茶 1L</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">16商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand" style="--tone: #f6dfb9; --on: #121212; --title: #c4121a; --letters: 2">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E8%A1%9B%E9%BE%8D">衛龍</a></h3>
+                      </div>
+                      <p class="brand__line">こんにゃくと麺筋の、辛いおやつ</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/konjac-spicy.webp" alt="" loading="lazy" />
+                          <span class="pill">¥49〜</span>
+                          <button class="round round--add" aria-label="衛龍 こんにゃくスナック（ピリ辛）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=konjac-spicy"><span class="visually-hidden">衛龍 こんにゃくスナック（ピリ辛）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/konjac-sesame.webp" alt="" loading="lazy" />
+                          <span class="pill">¥54〜</span>
+                          <button class="round round--add" aria-label="衛龍 ごまだれ風味こんにゃくスナックをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=konjac-sesame"><span class="visually-hidden">衛龍 ごまだれ風味こんにゃくスナック</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/konjac-hot-sour.webp" alt="" loading="lazy" />
+                          <span class="pill">¥54〜</span>
+                          <button class="round round--add" aria-label="衛龍 辛口ベジトリップ風スナックをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=konjac-hot-sour"><span class="visually-hidden">衛龍 辛口ベジトリップ風スナック</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/lobster-latiao.webp" alt="" loading="lazy" />
+                          <span class="pill">¥550</span>
+                          <p class="product__chips"><span class="badge badge--low">あと3点</span></p>
+                          <button class="round round--add" aria-label="衛龍 ザリガニ風味辛口面筋をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=lobster-latiao"><span class="visually-hidden">衛龍 ザリガニ風味辛口面筋</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">7商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand" style="--tone: #c8400a; --letters: 2">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E5%8B%81%E4%BB%94">勁仔</a></h3>
+                      </div>
+                      <p class="brand__line">豆干と小魚のおつまみ</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/tofu-snack.webp" alt="" loading="lazy" />
+                          <span class="pill">¥60〜</span>
+                          <button class="round round--add" aria-label="勁仔 厚豆干（醤香味）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=tofu-snack"><span class="visually-hidden">勁仔 厚豆干（醤香味）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/vegan-beef-strips.webp" alt="" loading="lazy" />
+                          <span class="pill">¥54〜</span>
+                          <p class="product__chips"><span class="badge badge--low">あと5点</span></p>
+                          <button class="round round--add" aria-label="勁仔 素肉スナック（辛口ビーフ風味）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=vegan-beef-strips"><span class="visually-hidden">勁仔 素肉スナック（辛口ビーフ風味）</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/jinzai-deep-sea-fish-sauce-flavor.webp" alt="" loading="lazy" />
+                          <span class="pill">¥650</span>
+                          <button class="round round--add" aria-label="勁仔 深海魚しょうゆ味をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=jinzai-deep-sea-fish-sauce-flavor"><span class="visually-hidden">勁仔 深海魚しょうゆ味</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/jinzai-shredded-soy-snack.webp" alt="" loading="lazy" />
+                          <span class="pill">¥700</span>
+                          <button class="round round--add" aria-label="勁仔 素肉スナック（四川麻辣味）をカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=jinzai-shredded-soy-snack"><span class="visually-hidden">勁仔 素肉スナック（四川麻辣味）</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">7商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+                <li class="brand" style="--tone: #1d7a34; --letters: 3">
+                  <div class="brand__poster">
+                    <div class="brand__top">
+                      <div class="brand__head">
+                        <h3 class="brand__name"><a href="pages/products.html?brand=%E5%90%89%E9%A6%99%E5%B1%85">吉香居</a></h3>
+                      </div>
+                      <p class="brand__line">ごはんがすすむ、四川の漬物</p>
+                    </div>
+                    <ul class="brand__goods">
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/pickled-cowpeas.webp" alt="" loading="lazy" />
+                          <span class="pill">¥118</span>
+                          <button class="round round--add" aria-label="吉香居 唐辛子風味ささげ漬けをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=pickled-cowpeas"><span class="visually-hidden">吉香居 唐辛子風味ささげ漬け</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/jixiangju-mala-shredded-pickles.webp" alt="" loading="lazy" />
+                          <span class="pill">¥179</span>
+                          <button class="round round--add" aria-label="吉香居 麻辣風味ザーサイミックスをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=jixiangju-mala-shredded-pickles"><span class="visually-hidden">吉香居 麻辣風味ザーサイミックス</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/jixiangju-rice-pairing-sauce-xiafanjiang.webp" alt="" loading="lazy" />
+                          <span class="pill">¥540</span>
+                          <button class="round round--add" aria-label="吉香居 下飯醤 240gをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=jixiangju-rice-pairing-sauce-xiafanjiang"><span class="visually-hidden">吉香居 下飯醤 240g</span></a></h4>
+                      </li>
+                      <li class="product">
+                        <div class="tile">
+                          <img src="images/products/jixiangju-spicy-mushroom-sauce-240g.webp" alt="" loading="lazy" />
+                          <span class="pill">¥540</span>
+                          <button class="round round--add" aria-label="吉香居 シイタケ入りチリソース 240gをカートに追加"><i class="icon icon-cart"></i></button>
+                        </div>
+                        <h4 class="product__name"><a href="pages/product.html?id=jixiangju-spicy-mushroom-sauce-240g"><span class="visually-hidden">吉香居 シイタケ入りチリソース 240g</span></a></h4>
+                      </li>
+                    </ul>
+                    <p class="brand__all">7商品をすべて見る<span class="round"><i class="icon icon-arrow"></i></span></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Articles: each picture as it is, on a card that carries on in its colour. The first one also shows the products it is about. -->
+          <section class="sheet__reading">
+            <h2><a class="card__head" href="pages/articles.html">読みもの<span class="round"><i class="icon icon-arrow"></i></span></a></h2>
+            <ul class="articles">
+              <li class="article" style="--tone: #3b201a; --on: #fff">
+                <img src="images/articles/biangbiang-noodles.webp" alt="" width="1200" height="675" loading="lazy" />
+                <div class="article__text">
+                  <p class="article__topic">ブランド紹介</p>
+                  <h3><a href="pages/article.html">知っていますか？中国・陝西省の名物「ビャンビャン麺」の秘密</a></h3>
+                </div>
+                <div class="article__goods">
+                  <p class="visually-hidden">この記事の商品 4点</p>
+                  <span class="tile"><img src="images/products/xibeigaojia-biangbiangmian-300g.webp" alt="西北高家 ビャンビャン麺 国内生産" width="640" height="641" loading="lazy" /></span>
+                  <span class="tile"><img src="images/products/danyu-zhenjiang-black-vinegar-550ml.webp" alt="丹玉 鎮江香酢（一級）" width="640" height="640" loading="lazy" /></span>
+                  <span class="tile"><img src="images/products/product-a20729.webp" alt="川娃子 辣子油 唐辛子油 ゴマ入り" width="640" height="639" loading="lazy" /></span>
+                  <span class="tile"><img src="images/products/laoganma-chili-oil.webp" alt="老干媽 豆豉入りラー油" width="560" height="560" loading="lazy" /></span>
+                  <span class="round"><i class="icon icon-arrow"></i></span>
+                </div>
+              </li>
+              <li class="article" style="--tone: #d9b69d">
+                <img src="images/articles/recommended-sets.webp" alt="" width="800" height="450" loading="lazy" />
+                <div class="article__text">
+                  <h3><a href="#">何を買うか迷ったらこれ！Kokomartのおすすめセット3選</a></h3>
+                  <p class="article__lead">留学生向け・深夜の勉強や仕事向け・週末のおうち時間向けの3種類を、各4,980円（税込）・送料無料でお届けします。</p>
+                </div>
+              </li>
+              <li class="article" style="--tone: #fdeccf">
+                <img src="images/articles/grand-opening.webp" alt="" width="800" height="449" loading="lazy" />
+                <div class="article__text">
+                  <h3><a href="#">9月26日、KokoMartがあなたのもとへ！</a></h3>
+                  <p class="article__lead">オンラインストアと尾久店の同時スタートを記念して、オープン記念キャンペーンも開催。</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Recommendations: the fullest cards, with a category card in between. The button shows the second half. -->
+          <section class="sheet__feed">
+            <h2>あなたへのおすすめ</h2>
+            <ul class="products products--feed">
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/braised-beef-noodles.webp" alt="" width="629" height="606" loading="lazy" />
+                  <button class="round round--add" aria-label="康師傅 紅焼牛肉風味即席麺（5食入り）をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=braised-beef-noodles">康師傅 紅焼牛肉風味即席麺（5食入り）</a></h3>
+                    <p class="product__copy">康師傅の定番・紅焼牛肉風味の即席麺を、便利な5食パックでたっぷり楽しめます。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥698</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー7件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(7)</span></span><span>月50点以上販売</span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/lychee-soda.webp" alt="" width="560" height="560" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--low">あと3点</span></p>
+                  <button class="round round--add" aria-label="珍珍 ライチ味炭酸飲料をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=lychee-soda">珍珍 ライチ味炭酸飲料</a></h3>
+                    <p class="product__copy">ライチの華やかな香りと爽快な炭酸を楽しめるドリンク。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥152</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー8件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(8)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/cabbage-dumplings.webp" alt="" width="560" height="560" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--cold">冷凍</span></p>
+                  <button class="round round--add" aria-label="日日 豚肉白菜水餃子をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=cabbage-dumplings">日日 豚肉白菜水餃子</a></h3>
+                    <p class="product__copy">豚肉の旨みと白菜のやさしい甘みを楽しめる水餃子。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥758</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー7件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(7)</span></span></p>
+                </div>
+              </li>
+              <li class="category category--snacks category--feed">
+                <h3 class="category__name"><a href="pages/products.html?category=snacks">お菓子・<wbr />スナック</a></h3>
+                <p class="category__count">130点の商品</p>
+                <span class="round"><i class="icon icon-arrow"></i></span>
+                <div class="category__photos">
+                  <img src="images/products/garlic-green-peas.webp" alt="" width="551" height="560" loading="lazy" />
+                  <img src="images/products/lays-lemon.webp" alt="" width="560" height="560" loading="lazy" />
+                  <img src="images/products/spicy-rice-crisps.webp" alt="" width="560" height="560" loading="lazy" />
+                  <img src="images/products/scallion-crackers.webp" alt="" width="1000" height="999" loading="lazy" />
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/lobster-latiao.webp" alt="" width="541" height="546" loading="lazy" />
+                  <span class="pill pill--sale">期間限定</span>
+                  <p class="product__chips"><span class="badge badge--low">あと3点</span></p>
+                  <button class="round round--add" aria-label="衛龍 ザリガニ風味辛口面筋をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=lobster-latiao">衛龍 ザリガニ風味辛口面筋</a></h3>
+                    <p class="product__copy">弾力のある大麩に濃厚なザリガニ風味。辛くて香ばしい中華スナック。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥550</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー5件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(5)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/potato-sticks.webp" alt="" width="560" height="495" loading="lazy" />
+                  <span class="pill pill--sale">10%OFF</span>
+                  <button class="round round--add" aria-label="呀土豆 ポテトスティック（中華風ピリ辛味）をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=potato-sticks">呀土豆 ポテトスティック（中華風ピリ辛味）</a></h3>
+                    <p class="product__copy">辣条味ポテトスナック 70gの味わいを手軽に楽しめる、呀土豆のポテトスナック。</p>
+                  </div>
+                  <p class="product__price"><span class="price price--sale">¥331</span><s class="price-was">¥368</s></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー8件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(8)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/lime-tea.webp" alt="" width="559" height="560" loading="lazy" />
+                  <button class="round round--add" aria-label="香飄飄 Meco タイ風ライムティーをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=lime-tea">香飄飄 Meco タイ風ライムティー</a></h3>
+                    <p class="product__copy">ライム果汁と烏龍茶の組み合わせで、さっぱりとした後味。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥238</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー7件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(7)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/luosifen.webp" alt="" width="560" height="560" loading="lazy" />
+                  <button class="round round--add" aria-label="好歓螺 柳州ルオスーフェン紫いろ 300gをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=luosifen">好歓螺 柳州ルオスーフェン紫いろ 300g</a></h3>
+                    <p class="product__copy">柳州螺蛳粉 紫パッケージの味わいを手軽に楽しめる、好欢螺の中国インスタント麺。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥598</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/gluten-sticks.webp" alt="" width="560" height="560" loading="lazy" />
+                  <span class="pill pill--pick">スタッフおすすめ</span>
+                  <button class="round round--add" aria-label="小馬哥 ラーティアオ（面筋）をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=gluten-sticks">小馬哥 ラーティアオ（面筋）</a></h3>
+                    <p class="product__copy">網紅面筋の味わいを手軽に楽しめる、小馬哥の中国スナック。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥145〜</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー3件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(3)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/herbal-tea.webp" alt="" width="512" height="512" loading="lazy" />
+                  <button class="round round--add" aria-label="王老吉 涼茶をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=herbal-tea">王老吉 涼茶</a></h3>
+                    <p class="product__copy">中国健康ソフトドリンク 伝統涼茶</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥146</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー8件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(8)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/duck-neck.webp" alt="" width="560" height="560" loading="lazy" />
+                  <span class="pill pill--new">NEW</span>
+                  <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと2点</span></p>
+                  <button class="round round--add" aria-label="森俊食品 干し鴨ネック（麻辣味）をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=dried-duck-neck">森俊食品 干し鴨ネック（麻辣味）</a></h3>
+                    <p class="product__copy">しびれる辛さと噛むほど広がる鴨の旨み。麻辣風味の干し鴨ネック。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥880</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="product">
+                <div class="tile">
+                  <img src="images/products/fried-dace.webp" alt="" width="560" height="560" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--low">あと4点</span></p>
+                  <button class="round round--add" aria-label="鷹金銭 金獎豆鼓鱗魚缶頭をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=fried-dace">鷹金銭 金獎豆鼓鱗魚缶頭</a></h3>
+                    <p class="product__copy">香ばしい豆鼓と旨みのある鱗魚を合わせた定番魚缶詰。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥496</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー3件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(3)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/sesame-twists.webp" alt="" width="560" height="453" loading="lazy" />
+                  <button class="round round--add" aria-label="衆望 小麻花（甘いゴマ味）をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=sesame-twists">衆望 小麻花（甘いゴマ味）</a></h3>
+                    <p class="product__copy">カリッと香ばしい伝統の小麻花</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥420</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー8件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(8)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/bamboo-shoots.webp" alt="" width="560" height="560" loading="lazy" />
+                  <button class="round round--add" aria-label="山不野 尖尖竹の子 泡椒味をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=bamboo-shoots">山不野 尖尖竹の子 泡椒味</a></h3>
+                    <p class="product__copy">カリッと歯ごたえのたけのこに、泡椒のピリッとさわやかな辛さ。クセになるたけのこスナック。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥430〜</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー3件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(3)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/scallion-pancakes.webp" alt="" width="784" height="784" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと4点</span></p>
+                  <button class="round round--add" aria-label="思念 台湾風ネギパンケーキをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=scallion-pancakes">思念 台湾風ネギパンケーキ</a></h3>
+                    <p class="product__copy">焼きたてサクもちの手抓餅</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥639</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="category category--seasoning category--feed" hidden>
+                <h3 class="category__name"><a href="pages/products.html?category=seasoning">調味料・<wbr />ソース</a></h3>
+                <p class="category__count">90点の商品</p>
+                <span class="round"><i class="icon icon-arrow"></i></span>
+                <div class="category__photos">
+                  <img src="images/products/new-orleans-marinade.webp" alt="" width="950" height="948" loading="lazy" />
+                  <img src="images/products/black-vinegar.webp" alt="" width="560" height="560" loading="lazy" />
+                  <img src="images/products/pickled-mustard.webp" alt="" width="753" height="751" loading="lazy" />
+                  <img src="images/products/spicy-pickle-mix.webp" alt="" width="549" height="551" loading="lazy" />
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/luncheon-meat.webp" alt="" width="560" height="552" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--low">あと3点</span></p>
+                  <button class="round round--add" aria-label="梅林 ポークランチョンミートをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=luncheon-meat">梅林 ポークランチョンミート</a></h3>
+                    <p class="product__copy">ランチョンミート 340gの味わいを手軽に楽しめる、梅林の火鍋具材。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥486</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー3件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(3)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/want-want-milk.webp" alt="" width="560" height="560" loading="lazy" />
+                  <button class="round round--add" aria-label="旺仔ミルク 245mlをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=want-want-milk">旺仔ミルク 245ml</a></h3>
+                    <p class="product__copy">旺仔ミルク 245mlの味わいを手軽に楽しめる、旺仔のミルクドリンク。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥249</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/eight-treasure-congee.webp" alt="" width="557" height="560" loading="lazy" />
+                  <button class="round round--add" aria-label="泰山 八宝粥をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=eight-treasure-congee">泰山 八宝粥</a></h3>
+                    <p class="product__copy">8種類の素材をやわらかく煮込んだ、手軽に楽しめる中華風の甘いおかゆ。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥228</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー7件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(7)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/sweet-potato-noodles.webp" alt="" width="1000" height="953" loading="lazy" />
+                  <button class="round round--add" aria-label="海底撈 極太さつまいも春雨をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=sweet-potato-noodles">海底撈 極太さつまいも春雨</a></h3>
+                    <p class="product__copy">水戻し不要。スープがよく絡む、もちもち食感の極太さつまいも春雨。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥249</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/pomegranate-tea.webp" alt="" width="500" height="500" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--low">あと1点</span></p>
+                  <button class="round round--add" aria-label="香飄飄 ザクロ＆白ぶどうフルーツティーをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=pomegranate-tea">香飄飄 ザクロ＆白ぶどうフルーツティー</a></h3>
+                    <p class="product__copy">ザクロの甘酸っぱさと白ぶどうの爽やかな甘み！2種類の果実が楽しめるフルーツティー</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥238</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー6件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(6)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/suan-cai.webp" alt="" width="497" height="497" loading="lazy" />
+                  <button class="round round--add" aria-label="翠花酸菜をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=suan-cai">翠花酸菜</a></h3>
+                    <p class="product__copy">ほどよい酸味と発酵の旨みを楽しめる東北風の酸菜。</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥308</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー3件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(3)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/milk-buns.webp" alt="" width="560" height="560" loading="lazy" />
+                  <p class="product__chips"><span class="badge badge--cold">冷凍</span><span class="badge badge--low">あと4点</span></p>
+                  <button class="round round--add" aria-label="友盛 一口鮮 ミルクまんじゅう 25g×16個をカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=milk-buns">友盛 一口鮮 ミルクまんじゅう 25g×16個</a></h3>
+                    <p class="product__copy">ひと口サイズで食べやすい！ミルクのやさしい風味が楽しめる、ふんわりおいしい中華風ミルクまんじゅう</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥648</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー4件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(4)</span></span></p>
+                </div>
+              </li>
+              <li class="product" hidden>
+                <div class="tile">
+                  <img src="images/products/pickled-cowpeas.webp" alt="" width="551" height="549" loading="lazy" />
+                  <button class="round round--add" aria-label="吉香居 唐辛子風味ささげ漬けをカートに追加"><i class="icon icon-cart"></i></button>
+                </div>
+                <div class="product__text">
+                  <div>
+                    <h3 class="product__name"><a href="pages/product.html?id=pickled-cowpeas">吉香居 唐辛子風味ささげ漬け</a></h3>
+                    <p class="product__copy">酸辣く爽やか、ご飯が進む一品</p>
+                  </div>
+                  <p class="product__price"><span class="price">¥118</span></p>
+                  <p class="product__facts"><span class="product__stars" role="img" aria-label="評価5.0、レビュー5件"><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><i class="icon icon-star"></i><span>(5)</span></span></p>
+                </div>
+              </li>
+            </ul>
+            <button class="feed__more float">もっと見る</button>
+            <a class="feed__more float" href="pages/products.html" hidden>すべての商品を見る<i class="icon icon-arrow"></i></a>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__card card">
+        <div class="footer__about">
+          <img src="images/brand/logo-live.webp" alt="Kokomart" width="480" height="110" loading="lazy" />
+          <button class="detail__tool" data-soon aria-label="このサイトをシェア" title="このサイトをシェア"><i class="icon icon-share"></i></button>
+          <p class="muted">中華食材・アジア食品を日本全国のご自宅へお届けするオンラインストアです。表示価格はすべて税込です。</p>
+        </div>
+        <nav aria-label="サポート">
+          <p class="footer__title">サポート</p>
+          <ul>
+            <li><a href="#">注文を照会する</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">送料・配送について</a></li>
+            <li><a href="#">返品・交換について</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="会社情報">
+          <p class="footer__title">会社情報</p>
+          <ul>
+            <li><a href="#">会社概要</a></li>
+            <li><a href="pages/articles.html">読みもの</a></li>
+            <li><a href="#">お知らせ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__legal">
+        <nav aria-label="規約"><a href="#">特定商取引法に基づく表記</a><a href="#">利用規約</a><a href="#">プライバシーポリシー</a></nav>
+        <p>© 2026 KokoMart（ココマート）。無断転載を禁じます。</p>
+      </div>
+    </footer>
+
+    <!-- Floating bottom bar, same as the live store. The cart button appears after something is added. -->
+    <nav class="tabbar" aria-label="メインメニュー">
+      <div class="tabbar__pill">
+        <a href="index.html" aria-label="ホーム" aria-current="page"><i class="icon icon-home"></i></a>
+        <a href="pages/products.html" aria-label="カテゴリ"><i class="icon icon-categories"></i></a>
+        <a href="pages/articles.html" aria-label="読みもの"><i class="icon icon-reading"></i></a>
+        <a class="tabbar__ai" href="#" aria-label="ココAIに相談"><i class="icon icon-ai"></i></a>
+      </div>
+      <button class="tabbar__cart is-empty" data-drawer="cart" aria-haspopup="dialog" aria-label="カートを開く"><i class="icon icon-cart-fill"></i><span class="count"></span></button>
+    </nav>
+
+    <!-- Menu: comes in from the left and pushes the page aside. The live store's contents, with Sale first. -->
+    <dialog class="drawer drawer--menu" id="menu" aria-label="メニュー">
+      <div class="drawer__head">
+        <img src="images/brand/logo-live.webp" alt="Kokomart" width="480" height="110" />
+        <button class="float" data-close aria-label="メニューを閉じる"><i class="icon icon-close"></i></button>
+      </div>
+      <div class="drawer__body">
+        <a class="card member-link" href="pages/login.html"><span class="member__sign"><i class="icon icon-user"></i></span><p><b>ログイン・新規登録</b><small>新規登録で<em>10%OFF</em>クーポン</small></p><i class="icon icon-arrow"></i></a>
+        <!-- In its place for who is logged in (demo.js) -->
+        <a class="card member-link" href="pages/account.html" hidden><span class="member__sign">山</span><p><b>山田 花子 様</b><small>320pt・クーポン2枚</small></p><i class="icon icon-arrow"></i></a>
+        <nav aria-label="見つける">
+          <a class="card card--red menu__sale" href="pages/products.html?list=sale">
+            <p><b>セール</b><small>14点の商品</small></p>
+            <span class="tile"><img src="images/products/taro-milk-tea.webp" alt="" width="560" height="560" /></span>
+            <span class="tile"><img src="images/products/lao-gan-ma-peanut-chili-oil.webp" alt="" width="560" height="560" /></span>
+          </a>
+          <ul class="menu__links">
+            <li><a href="pages/packages.html"><i class="icon icon-package"></i>パッケージセット</a></li>
+            <li><a href="pages/products.html?list=ranking"><i class="icon icon-trend"></i>ランキング</a></li>
+            <li><a href="pages/products.html?list=new"><i class="icon icon-ai"></i>新着商品</a></li>
+            <li><a href="#"><i class="icon icon-tag"></i>ブランド</a></li>
+            <li><a href="pages/articles.html"><i class="icon icon-reading"></i>読みもの</a></li>
+          </ul>
+        </nav>
+        <nav class="menu__foot" aria-label="設定とヘルプ">
+          <a class="button button--round button--large button--quiet" href="#" aria-label="お届け先 150-0002"><i class="icon icon-pin"></i>150-0002</a>
+          <a class="button button--round button--large button--quiet" href="#" aria-label="言語 日本語"><i class="icon icon-language"></i>日本語</a>
+          <p><a href="#">ヘルプ・お問い合わせ</a><a href="#">会社概要</a></p>
+        </nav>
+      </div>
+    </dialog>
+
+    <!-- Cart: comes in from below (from the right on wider screens) and pushes the page aside. The only cart. cart.js and demo.js fill it in.
+         Goods that travel at room temperature and frozen goods are two parcels, and each earns free delivery by itself. -->
+    <dialog class="drawer drawer--cart" id="cart" aria-label="カート">
+      <div class="cart__card">
+        <div class="drawer__body">
+          <section class="parcel" hidden>
+            <header class="parcel__head">
+              <span class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><circle cx="22" cy="22" r="20.5" pathLength="100" /></svg><i class="icon icon-truck"></i></span>
+              <h3>常温便</h3>
+              <p class="parcel__status"></p>
+            </header>
+            <ul></ul>
+          </section>
+          <section class="parcel parcel--frozen" hidden>
+            <header class="parcel__head">
+              <span class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><circle cx="22" cy="22" r="20.5" pathLength="100" /></svg><i class="icon icon-snow"></i></span>
+              <h3>冷凍便</h3>
+              <p class="parcel__status"></p>
+            </header>
+            <ul></ul>
+          </section>
+          <div class="cart__empty">
+            <img src="images/empty-states/cart-empty.webp" alt="" width="480" height="480" />
+            <p class="cart__empty-title">カートは空です</p>
+            <p class="muted">気になる商品を追加してから購入手続きへ進めます。</p>
+            <button class="button button--round button--large" data-close>商品を見る</button>
+          </div>
+        </div>
+        <div class="drawer__foot" hidden>
+          <dl class="cart__sum"><dt>合計<small></small></dt><dd></dd></dl>
+          <a class="button button--round button--sale" href="pages/checkout.html">購入手続きへ</a>
+        </div>
+      </div>
+      <button class="cart__later" data-dialog="later" aria-haspopup="dialog" hidden></button>
+      <button class="float cart__close" data-close aria-label="カートを閉じる"><i class="icon icon-close"></i></button>
+    </dialog>
+    <!-- What is kept for later. It opens over the cart. -->
+    <dialog class="dialog" id="later" aria-label="あとで買う">
+      <div class="dialog__head"><h2>あとで買う</h2><button class="float" data-close aria-label="あとで買うを閉じる"><i class="icon icon-close"></i></button></div>
+      <div class="dialog__body">
+        <ul></ul>
+        <p class="muted">まだ何もありません。カートの商品の「あとで買う」を押すと、ここに移ります。</p>
+      </div>
+    </dialog>
+    <!-- Search: over the whole screen; js/search.js fills it -->
+    <dialog class="screen" id="search" aria-label="商品を検索">
+      <div class="screen__head">
+        <form class="search__field float" action="pages/products.html" role="search">
+          <i class="icon icon-search"></i>
+          <input type="search" name="q" placeholder="商品・ブランドを検索" aria-label="商品・ブランドを検索" autocomplete="off" enterkeyhint="search" required />
+          <button type="reset" aria-label="入力を消す"><i class="icon icon-close"></i></button>
+        </form>
+        <button class="float" data-close aria-label="検索を閉じる"><i class="icon icon-close"></i></button>
+      </div>
+      <div class="screen__body">
+        <div class="search__start"></div>
+        <div class="search__found" aria-live="polite" hidden></div>
+      </div>
+    </dialog>
+    <template id="cart-line">
+      <li class="line">
+        <div class="tile"><img alt="" width="560" height="560" /></div>
+        <p class="line__name"><a href="#"></a></p>
+        <p class="line__price"></p>
+        <p class="line__low"></p>
+        <button class="button button--round line__move">あとで買う</button>
+      </li>
+    </template>
+
+    <p class="toast" role="status"></p>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Kokomart デザインデモ</title>
+    <link rel="icon" href="images/brand/icon.png" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <!-- Computers see the demo in here (js/phone.js leads to it). The address after # is the page: phone.html#pages/products.html -->
+    <style>
+      body { margin: 0; height: 100vh; overflow: hidden; background: var(--sunken); }
+      /* The screen is 390 x 844, as on an iPhone. The strip with the clock and the bar at the bottom leave 390 x 760 for the page, about what a
+         browser leaves there. A lower window shows the whole phone smaller, so that the page itself is never cut short. */
+      .phone { position: absolute; top: 50%; left: 50%; display: grid; grid-template-rows: 50px 760px 34px; overflow: hidden; width: 390px; border: 2px solid var(--ink); border-radius: 32px; background: var(--page); box-shadow: 0 32px 64px -24px rgb(16 24 40 / 0.35); transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+      .status { display: flex; align-items: center; justify-content: space-between; padding: 4px 26px 0 34px; font: 600 16px/1 var(--font); }
+      .status svg { display: block; height: 13px; }
+      /* The page fades out into the bar at the bottom, which takes the cart's grey while that is open */
+      .foot { --ground: var(--page); position: relative; background: var(--ground); transition: background-color var(--slide); }
+      .foot.is-cart { --ground: var(--sunken); }
+      .foot::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: 14px; background: linear-gradient(transparent, var(--ground) calc(100% - 5px)); pointer-events: none; }
+      .foot::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 99px; background: var(--ink); }
+      iframe { display: block; width: 100%; height: 100%; border: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="status" aria-hidden="true">
+        9:41
+        <svg viewBox="0 0 74 13" fill="currentColor">
+          <path d="M1 8.5h1.5a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V9.500a1 1 0 0 1 1-1ZM6 6h1.500a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1ZM11 3.200h1.500a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V4.200a1 1 0 0 1 1-1ZM16 .5h1.500a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V1.500a1 1 0 0 1 1-1Z" />
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M25 5a10 10 0 0 1 14 0M28.2 8.300a5.4 5.4 0 0 1 7.6 0" /></g>
+          <circle cx="32" cy="11.3" r="1.6" />
+          <rect x="46.5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4" />
+          <rect x="48.5" y="2.5" width="19" height="8" rx="2" />
+          <path d="M71 4.500v4a2.2 2.2 0 0 0 0-4Z" opacity=".5" />
+        </svg>
+      </div>
+      <iframe title="スマートフォンでの表示"></iframe>
+      <div class="foot" aria-hidden="true"></div>
+    </div>
+    <script>
+      const demo = new URL('.', location.href).href;
+      const frame = document.querySelector('iframe');
+      const wide = matchMedia('(min-width: 960px)');
+      const ownPage = (address) => address.startsWith(demo) && !address.startsWith(`${demo}phone.html`); // only pages of this demo
+      const wanted = () => {
+        const { href } = new URL(location.hash.slice(1) || 'index.html', demo);
+        return ownPage(href) ? href : `${demo}index.html`;
+      };
+      // A phone, or a narrow window, needs no phone around the page
+      const leave = () => !wide.matches && location.replace(wanted());
+      const fit = () => document.body.style.setProperty('--scale', Math.min(1, (innerHeight - 32) / document.querySelector('.phone').offsetHeight));
+
+      wide.addEventListener('change', leave);
+      addEventListener('resize', fit);
+      addEventListener('hashchange', () => frame.contentWindow.location.replace(wanted())); // somebody changed the address by hand
+      addEventListener('message', ({ source, data }) => {
+        if (source !== frame.contentWindow || typeof data?.page !== 'string' || !ownPage(data.page)) return;
+        history.replaceState(null, '', `#${data.page.slice(demo.length)}`);
+        document.title = data.title;
+        document.querySelector('.foot').classList.toggle('is-cart', data.cart === true);
+      });
+      frame.addEventListener('load', () => frame.focus()); // the keyboard works in the page at once
+      fit();
+      if (wide.matches) frame.src = wanted();
+      else leave();
+    </script>
+  </body>
+</html>

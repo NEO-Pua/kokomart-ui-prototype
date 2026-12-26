@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>購入手続き | Kokomart デザインデモ</title>
+    <script src="../js/phone.js"></script>
+    <link rel="icon" href="../images/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+JP:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/icons.css" />
+    <link rel="stylesheet" href="../css/parts.css" />
+  </head>
+  <!-- Checkout with a made-up customer. It stops before payment: nothing is sent, nothing is ordered. js/checkout.js fills it in. -->
+  <body data-frame="plain" data-parent="cart.html">
+    <div class="shop shop--page">
+      <main class="plain checkout">
+        <h1 class="visually-hidden">購入手続き</h1>
+        <ol class="trail" aria-label="ご購入の流れ">
+          <li><a href="cart.html">カート</a></li>
+          <li aria-current="step">購入手続き</li>
+          <li>完了</li>
+        </ol>
+
+        <section class="card block">
+          <div class="block__head"><h2>お届け先</h2><button class="button button--round button--quiet" data-dialog="address" aria-haspopup="dialog">変更</button></div>
+          <ul class="info"></ul>
+          <fieldset class="choices choices--grid"><legend>お届け時間帯</legend></fieldset>
+        </section>
+
+        <section class="card block">
+          <h2>クーポン・ポイント<span class="muted">（任意）</span></h2>
+          <div class="picks">
+            <button class="pick checkout__coupon" data-dialog="coupons" aria-haspopup="dialog"></button>
+            <label class="pick switch-row"></label>
+          </div>
+        </section>
+
+        <section class="card block">
+          <h2>お支払い方法</h2>
+          <div class="picks" role="radiogroup" aria-label="お支払い方法">
+            <label class="pick"><input type="radio" name="payment" value="クレジットカード" checked /><span><b>クレジットカード</b><small>Visa・Mastercard・JCB・American Express</small></span></label>
+            <label class="pick"><input type="radio" name="payment" value="PayPay" /><b>PayPay</b></label>
+            <label class="pick"><input type="radio" name="payment" value="Alipay" /><b>Alipay</b></label>
+            <label class="pick"><input type="radio" name="payment" value="WeChat Pay" /><b>WeChat Pay</b></label>
+          </div>
+          <p class="note"><i class="icon icon-lock"></i>この後、安全なお支払いページに移動します。決済情報は暗号化され、当サイトには保存されません。</p>
+        </section>
+
+        <section class="card block">
+          <div class="block__head"><h2>ご注文内容<span class="muted checkout__pieces"></span></h2><a class="button button--round button--quiet" href="cart.html">編集</a></div>
+          <details class="goods"></details>
+        </section>
+
+        <section class="card block costs">
+          <h2>お支払い金額</h2>
+          <dl></dl>
+          <p class="muted">送料は本州・四国・九州向けの金額です。北海道・沖縄は地域追加料金がかかります。</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- In place of the bottom bar: the way to payment -->
+    <div class="paybar">
+      <button class="button button--round button--sale" data-dialog="end" aria-haspopup="dialog">お支払いへ進む<span class="visually-hidden">お支払い金額</span><span class="amount"></span></button>
+    </div>
+
+    <!-- Dialogs, so that nobody has to leave the checkout: another address, the coupons, and the end of the demo -->
+    <dialog class="dialog dialog--wide" id="address" aria-label="お届け先の変更">
+      <div class="dialog__head">
+        <h2>お届け先</h2>
+        <button class="float" data-close aria-label="変更せずに閉じる"><i class="icon icon-close"></i></button>
+      </div>
+      <div class="dialog__body"><form class="form" id="address-form" autocomplete="off"></form></div>
+      <div class="dialog__foot"><button class="button button--round button--sale" form="address-form">この住所に届ける</button></div>
+    </dialog>
+    <dialog class="dialog" id="coupons" aria-label="クーポンを選ぶ">
+      <div class="dialog__head">
+        <h2>クーポンを選ぶ</h2>
+        <button class="float" data-close aria-label="クーポンを閉じる"><i class="icon icon-close"></i></button>
+      </div>
+      <div class="dialog__body"></div>
+      <div class="dialog__foot"><button class="button button--round button--sale" data-close>決定</button></div>
+    </dialog>
+    <dialog class="dialog" id="end" aria-label="デモはここまでです">
+      <div class="dialog__head"><button class="float" data-close aria-label="購入手続きに戻る"><i class="icon icon-close"></i></button></div>
+      <div class="dialog__body"></div>
+      <div class="dialog__foot">
+        <button class="button button--round button--quiet" data-restart>最初からやり直す</button>
+        <a class="button button--round button--sale" href="../index.html" autofocus>ホームに戻る</a>
+      </div>
+    </dialog>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/frame.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/parts.js"></script>
+    <script src="../js/checkout.js"></script>
+    <script src="../js/demo.js"></script>
+  </body>
+</html>

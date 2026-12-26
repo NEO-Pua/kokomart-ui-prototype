@@ -1,0 +1,107 @@
+/* Every colour, size, corner and shadow in the prototype. Change the look here. */
+:root {
+  --font: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
+
+  /* Surfaces */
+  --page: #ffffff; /* white cards on a white page: --outline separates them */
+  --surface: #ffffff;
+  --sunken: #f5f5f5; /* the one grey: behind photos, on quiet buttons, round arrows, chips and badges, and around the cart and the menu */
+  --line: #e6e6e6;
+  --line-control: #8a8a8a;
+  --glass: rgb(0 0 0 / 0.58); /* see-through price pills on photos */
+
+  /* Text */
+  --ink: #121212;
+  --ink-muted: #5c5c5c;
+  --ink-disabled: #a3a3a3;
+  --focus: #005bd3;
+
+  /* Kokomart coral: the bright one is decoration, the ink one is for text and buttons */
+  --brand: #fa4b38;
+  --sale-ink: #d92612;
+  --sale-tint: #ffe1db; /* the offer strip on the login page */
+  --card-red: #d92612; /* Sale card */
+  --card-red-strip: #8f1507; /* the offer strip under Sale */
+  --card-yellow: #ffe17f; /* Popular card */
+  --card-apricot: #ffb985; /* New arrivals card */
+  --card-pink: #ffb8c5; /* Category cards: each category keeps its own colour */
+  --card-amber: #ffcf96;
+  --card-sky: #a6dbfa;
+  --card-mint: #a6e4c3;
+  --card-lilac: #cbccff;
+  --card-coral: #ffab99;
+  --card-lemon: #ffe17f;
+  --card-lime: #cfe8a0;
+  --label-yellow: #ffd95f; /* Staff pick label and rank numbers */
+  --fresh: #1e7f52; /* NEW label */
+  --fresh-tint: #dff5e3;
+  --fresh-tint-ink: #0c5132;
+  --star: #d79909; /* Review stars, the live store's yellow */
+  --low-tint: #fceeda; /* Low stock: amber, so that a red label always means an offer */
+  --low-tint-ink: #6b3f00;
+  --cold-tint: #e0f0ff;
+  --cold-tint-ink: #00527c;
+  --neutral-tint-ink: #454545;
+  --ai: linear-gradient(135deg, #fa4b38 0%, #e8407e 27.5%, #8e5cf7 50%, #e8407e 72.5%, #fa4b38 100%);
+
+  /* Type */
+  --text-caption: 12px;
+  --text-small: 13px;
+  --text-body: 14px;
+  --text-title: 16px;
+  --text-heading: 20px;
+  --text-display: 28px;
+  --text-figure: 44px; /* the one big number on a page: a review score, the amount of points */
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px; /* between two sections */
+  --gutter: 12px; /* screen edge to card */
+  --card-pad: 12px; /* card edge to its content */
+
+  /* Corners */
+  --radius-control: 8px;
+  --radius-tile: 14px;
+  --radius-card: 24px;
+  --radius-sheet: 28px;
+
+  /* Drawers and dialogs: how wide they are, how much of the page stays in view above them on phones, and how they slide */
+  --menu: min(84vw, 360px);
+  --drawer: 420px;
+  --dialog: 480px;
+  --slice: min(11dvh, 96px);
+  --dim: rgb(18 18 18 / 0.5); /* lies over the page meanwhile */
+  --between: 10px; /* the gap between the page and the drawer that pushes it aside */
+  --slide: 380ms cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Depth: cards lie flat, with a thin outline at most. A shadow means that something floats above the page.
+     The footer card is the one card that does: it stands apart from the rest. */
+  --outline: 0 0 0 1px rgb(0 0 0 / 0.1);
+  --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 0.12);
+  --shadow-footer: 0 0 0 1px rgb(0 0 0 / 0.05), 0 20px 48px -8px rgb(16 24 40 / 0.2), 0 4px 12px rgb(16 24 40 / 0.06);
+  --shadow-button: 0 0 0 1px rgb(0 0 0 / 0.07), 0 2px 8px rgb(16 24 40 / 0.16); /* the white cart button on photos */
+  --shadow-float: 0 0 0 1px var(--line), 0 20px 40px -20px rgb(16 24 40 / 0.24), 0 8px 16px -12px rgb(16 24 40 / 0.1);
+  --bevel-primary:
+    inset 0 0 0 1px #1f1f1f, inset 0 2px 0 -1px rgb(255 255 255 / 0.28),
+    inset 0 -2px 0 rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.2);
+  --bevel-secondary:
+    inset 0 0 0 1px #d6d6d6, inset 0 -2px 0 rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.05);
+}
+
+/* Wide phones (folding phones) and up: the same look, a little roomier */
+@media (min-width: 600px) {
+  :root {
+    --text-heading: 24px;
+    --gutter: 16px;
+    --card-pad: 16px;
+    --radius-tile: 18px;
+    --radius-card: 28px;
+    --radius-sheet: 32px;
+    --between: 14px;
+  }
+}

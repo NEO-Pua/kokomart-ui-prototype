@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>商品一覧 | Kokomart デザインデモ</title>
+    <script src="../js/phone.js"></script>
+    <link rel="icon" href="../images/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+JP:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/icons.css" />
+    <link rel="stylesheet" href="../css/parts.css" />
+  </head>
+  <!-- One page for every list: js/products.js reads from the address which one, and fills it from js/data.js -->
+  <body data-here="categories" data-beside="filter">
+    <div class="shop shop--page">
+      <main>
+        <nav class="chips" aria-label="カテゴリー"></nav>
+        <div class="list">
+          <div class="list__filters" hidden></div>
+          <ul class="products products--grid">
+            <li class="lead">
+              <h1></h1>
+              <p aria-live="polite"></p>
+              <div class="lead__tools">
+                <label class="sort"><span></span><i class="icon icon-caret"></i><select aria-label="並び替え"></select></label>
+              </div>
+            </li>
+          </ul>
+          <div class="list__empty" hidden>
+            <img src="../images/empty-states/no-products.webp" alt="" width="480" height="480" />
+            <p class="list__empty-title">商品が見つかりませんでした</p>
+            <p class="muted">検索キーワードや絞り込み条件を変えてお試しください。</p>
+            <button class="button button--round button--large button--quiet">条件をリセット</button>
+          </div>
+          <div class="list__more">
+            <p class="muted list__shown"></p>
+            <button class="feed__more float">もっと見る</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Filter and order: a drawer, so that the list stays in view beside it and changes with every choice -->
+    <dialog class="drawer drawer--side" id="filter" aria-label="絞り込み・並び替え">
+      <div class="drawer__head">
+        <h2>絞り込み・並び替え</h2>
+        <button class="float" data-close aria-label="絞り込みを閉じる"><i class="icon icon-close"></i></button>
+      </div>
+      <div class="drawer__body"><form class="filter"></form></div>
+      <div class="drawer__foot">
+        <button class="button button--round button--sale" data-close></button>
+        <button class="button button--round button--quiet filter__clear">すべて解除</button>
+      </div>
+    </dialog>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/frame.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/parts.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/demo.js"></script>
+  </body>
+</html>

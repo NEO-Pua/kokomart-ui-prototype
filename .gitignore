@@ -1,0 +1,11 @@
+# Kept on this computer only: not part of the hosted demo
+.claude/
+references/
+mockups/
+PLAN.md
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
