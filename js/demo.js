@@ -2,6 +2,15 @@
 const $ = (selector) => document.querySelector(selector);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The focus ring is for whoever uses the keyboard: none until a key is pressed, and none again after a tap or a click (parts.css)
+const touched = (yes) => document.documentElement.classList.toggle('is-touched', yes);
+touched(true);
+addEventListener('pointerdown', () => touched(true), true);
+addEventListener('keydown', () => touched(false), true);
+
+// What Safari on iPhone takes the colour behind its address bar from (parts.css)
+[document.body, $('#cart')].forEach((place) => place?.append(Object.assign(document.createElement('div'), { className: 'ground' })));
+
 // Header: once the page is underneath, tuck the logo row away (phones) or add a shadow (tablets)
 const header = $('.header');
 const bar = $('.bar'); // checkout, login and sign-up have this in place of the header

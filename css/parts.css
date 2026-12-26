@@ -18,6 +18,10 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The ring is for the keyboard. Safari also draws it after a tap, when a drawer that opens or a script moves the focus: it does not count
+   the tapped button as focused. So the ring has no colour until a key is pressed (demo.js). Fields keep it: there it shows where the typing goes. */
+html.is-touched { --focus: transparent; --focus-light: transparent; }
+html.is-touched :is(input:not([type='radio'], [type='checkbox']), textarea, select, .sort) { --focus: #005bd3; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -141,6 +145,13 @@ html.is-framed :not(input, textarea) { -webkit-user-select: none; user-select: n
 /* Soft edges: the sections fade out under the header and behind the bottom bar. The footer lies above both fades and stays clear. */
 body::before, body::after { content: ''; position: fixed; inset: 0 0 auto; z-index: 2; height: calc(60px + min(72px, 8.5vh)); background: linear-gradient(var(--page) 60px, transparent); pointer-events: none; transition: opacity 200ms ease-out, translate var(--slide); }
 body::after { inset: auto 0 0; z-index: 1; height: calc(min(170px, 20vh) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 82%); opacity: 0.94; }
+/* Safari on iPhone lets the page show through the strip behind its address bar, where nothing fixed can be drawn. It fills that strip with one
+   colour if a real element of that colour, fixed and as wide as the screen, stands on the bottom edge (and is more than 10px high). The soft
+   edge above is a pseudo-element, which does not count. demo.js adds this one, and one for the cart, whose ground is grey. */
+.ground { position: fixed; inset: auto 0 0; z-index: 1; height: 12px; background: var(--page); transition: translate var(--slide); }
+.drawer--cart > .ground { position: absolute; z-index: -1; background: var(--sunken); }
+@media (min-width: 600px) { .drawer--cart > .ground { display: none; } } /* there it comes in from the side */
+@media (max-height: 560px) { body > .ground { display: none; } }
 body:not(:has(.header.is-docked))::before { opacity: 0; } /* not while the banner is in view */
 @media (min-width: 768px) { body::before { display: none; } } /* the header is a solid bar there */
 @media (max-height: 560px) { body::before, body::after { display: none; } } /* a phone held sideways is too short for them */
@@ -203,14 +214,14 @@ body:not(:has(.header.is-docked))::before { opacity: 0; } /* not while the banne
 /* Under the Sale card on the homepage the strip is a deeper red than the card, so the text is white and the label turns white with red text */
 .sheet__sale { --strip: var(--card-red-strip); }
 .sheet__sale .tuck__strip { color: #fff; }
-.sheet__sale .tuck__strip:focus-visible { outline-color: #fff; }
+.sheet__sale .tuck__strip:focus-visible { outline-color: var(--focus-light); }
 .sheet__sale .tuck__offer { background: #fff; color: var(--sale-ink); }
 
 /* Coloured cards: one flat colour, white product cards on top. The colour is edge enough, so no outlines here. */
 .card--red, .tuck .card--red { background: var(--card-red); color: #fff; }
 .card--yellow { background: var(--card-yellow); }
 .card--apricot { background: var(--card-apricot); }
-.card--red .card__head:focus-visible { outline-color: #fff; }
+.card--red .card__head:focus-visible { outline-color: var(--focus-light); }
 .card--red, .card--yellow, .card--apricot, .card--red .product, .card--yellow .product, .card--apricot .product { box-shadow: none; }
 .card--red .product { color: var(--ink); }
 
@@ -556,6 +567,11 @@ body:not(:has(.header.is-docked))::before { opacity: 0; } /* not while the banne
   html:has(.sheet__cards) { scroll-padding-block: 72px calc(88px + env(safe-area-inset-bottom)); }
   .hero__dots { scroll-margin-top: calc(46px + 50vw); } /* 12px less than above, for the 12px more padding: the same places as before */
   .sheet__cards > .sheet__feed { scroll-margin-top: 0; }
+  /* iPhone and iPad only: Safari looks for the middle as if its address bar were always showing, so sections came to rest too high, under the
+     header's soft edge. The top edge does not depend on that bar. --spare puts them where the middle is. */
+  @supports (-webkit-touch-callout: none) {
+    .sheet__cards > :not(.sheet__feed) { scroll-snap-align: start; scroll-margin-top: var(--spare); }
+  }
   body { --spare: max(0px, (100vh - 100vw - 395px) / 2); }
   body::before { height: calc(72px + var(--spare)); background: linear-gradient(var(--page) 52px, transparent); }
   body::after { height: calc(96px + var(--spare) + env(safe-area-inset-bottom)); }
@@ -1408,7 +1424,7 @@ body:has(.chips:not([hidden]) + .list) .header::after { bottom: 0; background: v
 .set__text { flex: 1; display: grid; align-content: space-between; gap: 2px; padding: var(--space-4); }
 .set h2 { padding: 0; font-size: 18px; word-break: auto-phrase; }
 .set h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
-.set :focus-visible { outline-color: #fff; }
+.set :focus-visible { outline-color: var(--focus-light); }
 .set p { display: flex; align-items: center; gap: var(--space-2); }
 .set .price { font-size: 20px; }
 .set s { font-size: var(--text-small); }
@@ -1502,7 +1518,7 @@ a.entry__help, .entry__help a, button.entry__help, .entry__terms a { text-decora
 .member__points b { font-size: var(--text-figure); line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .member__points b span { margin-left: 3px; font-size: 18px; letter-spacing: 0; }
 .member .button { min-height: 48px; box-shadow: none; }
-.member :focus-visible { outline-color: #fff; }
+.member :focus-visible { outline-color: var(--focus-light); }
 /* An order: how far it is, what is in it, what to do with it */
 .account h2 + ul { margin-top: var(--space-3); }
 .orders { gap: var(--space-3); }
