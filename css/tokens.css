@@ -87,6 +87,7 @@
   --shadow-footer: 0 0 0 1px rgb(0 0 0 / 0.05), 0 20px 48px -8px rgb(16 24 40 / 0.2), 0 4px 12px rgb(16 24 40 / 0.06);
   --shadow-button: 0 0 0 1px rgb(0 0 0 / 0.07), 0 2px 8px rgb(16 24 40 / 0.16); /* the white cart button on photos */
   --shadow-float: 0 0 0 1px var(--line), 0 20px 40px -20px rgb(16 24 40 / 0.24), 0 8px 16px -12px rgb(16 24 40 / 0.1);
+  --shadow-bar: 0 0 0 1px var(--line), 0 3px 8px rgb(16 24 40 / 0.14); /* what floats 12px above the bottom edge: it ends within those 12px, so the edge never cuts it off */
   --bevel-primary:
     inset 0 0 0 1px #1f1f1f, inset 0 2px 0 -1px rgb(255 255 255 / 0.28),
     inset 0 -2px 0 rgb(0 0 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.2);

@@ -144,15 +144,20 @@ html.is-framed :not(input, textarea) { -webkit-user-select: none; user-select: n
 
 /* Soft edges: the sections fade out under the header and behind the bottom bar. The footer lies above both fades and stays clear. */
 body::before, body::after { content: ''; position: fixed; inset: 0 0 auto; z-index: 2; height: calc(60px + min(72px, 8.5vh)); background: linear-gradient(var(--page) 60px, transparent); pointer-events: none; transition: opacity 200ms ease-out, translate var(--slide); }
-body::after { inset: auto 0 0; z-index: 1; height: calc(min(170px, 20vh) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 82%); opacity: 0.94; }
+/* At the bottom the page stays faintly in view behind the bar: 80% white at the very edge, and more quickly at first than towards the end */
+body { --solid: 0px; }
+body::after { inset: auto 0 0; z-index: 1; height: calc(min(170px, 20vh) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, color-mix(in srgb, var(--page) 52%, transparent) 42%, color-mix(in srgb, var(--page) 76%, transparent) 66%, var(--page) calc(100% - var(--solid))); opacity: 0.8; }
 /* Safari on iPhone lets the page show through the strip behind its address bar, where nothing fixed can be drawn. It fills that strip with one
    colour if it finds a real element of that colour on the bottom edge: fixed, as wide as the screen, more than 10px high, and the topmost thing
    there, 4px above the edge in the middle. A pseudo-element does not count, and one lying on top hides what is below it from Safari; so this
-   strip lies above the soft edge, within the part of it that is solid white anyway. demo.js adds it, and one for the cart, whose ground is grey.
+   strip lies above the soft edge, which here ends in full white where the strip begins, so that the page, the strip and the address bar's own
+   ground run into one another. demo.js adds it, and one for the cart, whose ground is grey.
    Only there: elsewhere the screen ends where the page does. */
 .ground { display: none; }
 @supports (-webkit-touch-callout: none) {
-  .ground { position: fixed; inset: auto 0 0; z-index: 3; display: block; height: 16px; background: var(--page); pointer-events: none; transition: translate var(--slide); }
+  body { --solid: 12px; }
+  body::after { opacity: 1; }
+  .ground { position: fixed; inset: auto 0 0; z-index: 3; display: block; height: 12px; background: var(--page); pointer-events: none; transition: translate var(--slide); }
   .drawer--cart > .ground { z-index: -1; background: var(--sunken); }
   @media (min-width: 600px) { .drawer--cart > .ground { display: none; } } /* there it comes in from the side */
   @media (max-height: 560px) { body > .ground { display: none; } } /* no soft edge to hide it in */
@@ -580,7 +585,7 @@ body:not(:has(.header.is-docked))::before { opacity: 0; } /* not while the banne
   body { --spare: max(0px, (100vh - 100vw - 395px) / 2); }
   body::before { height: calc(72px + var(--spare)); background: linear-gradient(var(--page) 52px, transparent); }
   body::after { height: calc(96px + var(--spare) + env(safe-area-inset-bottom)); }
-  body:has(.sheet__cards)::after { height: calc(88px + var(--spare) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) calc(40px + var(--spare))); opacity: 1; } /* solid where the next section begins, so that its title does not show behind the bar */
+  body:has(.sheet__cards)::after { height: calc(88px + var(--spare) + env(safe-area-inset-bottom)); } /* it begins where a section at rest ends */
   body:has(.sheet__cards) .header::after { bottom: -12px; background: linear-gradient(var(--page) calc(100% - 20px), transparent); }
 
   /* Sale, ranking, new arrivals: the photos grow. Only their two rows are "auto", so only they take what is left over. */
@@ -723,7 +728,7 @@ body:not(:has(.sheet__cards)) { --spare: 0px; --tall: var(--room); }
 /* ---------- Bottom bar: a copy of the live store's ---------- */
 
 .tabbar { position: fixed; inset: auto 0 calc(12px + env(safe-area-inset-bottom)); z-index: 4; display: flex; justify-content: center; pointer-events: none; }
-.tabbar__pill { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-float); pointer-events: auto; }
+.tabbar__pill { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-bar); pointer-events: auto; }
 .tabbar__pill a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink-muted); }
 .tabbar__pill a::before { content: ''; grid-area: 1 / 1; width: 40px; height: 40px; border-radius: 50%; }
 .tabbar__pill .icon { grid-area: 1 / 1; width: 22px; height: 22px; }
@@ -732,7 +737,7 @@ body:not(:has(.sheet__cards)) { --spare: 0px; --tall: var(--room); }
 .tabbar__pill a.tabbar__ai { color: #fff; }
 .tabbar__pill .tabbar__ai::before { background: var(--ai) 0 0 / 200% 200%; box-shadow: 0 6px 14px -6px rgb(250 75 56 / 0.6); } /* the coral end of its colours, to go with the red cart beside it */
 /* The cart button appears once something is in the cart, or kept for later */
-.tabbar__cart { position: absolute; left: calc(50% + 113px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--sale-ink); box-shadow: var(--shadow-float); color: #fff; pointer-events: auto; transition: transform 300ms cubic-bezier(0.34, 2, 0.64, 1), opacity 150ms, visibility 0s; }
+.tabbar__cart { position: absolute; left: calc(50% + 113px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--sale-ink); box-shadow: var(--shadow-bar); color: #fff; pointer-events: auto; transition: transform 300ms cubic-bezier(0.34, 2, 0.64, 1), opacity 150ms, visibility 0s; }
 .tabbar__cart.is-empty { transform: scale(0.4); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 150ms; }
 .tabbar__cart .count { position: absolute; top: -2px; right: -2px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--sale-ink); }
 .count { min-width: 20px; padding: 0 5px; border-radius: 99px; background: var(--sale-ink); color: #fff; font-size: var(--text-caption); font-weight: 700; line-height: 20px; text-align: center; }
@@ -1133,7 +1138,7 @@ body:has(.chips:not([hidden]) + .list) .header::after { bottom: 0; background: v
 
 /* Left of the bottom bar, the cart button's mirror image: a list has its filter there, in black, and a product and a package
    set have the way back, in white */
-.tabbar__beside { position: absolute; right: calc(50% + 113px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); box-shadow: var(--shadow-float); color: #fff; pointer-events: auto; }
+.tabbar__beside { position: absolute; right: calc(50% + 113px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); box-shadow: var(--shadow-bar); color: #fff; pointer-events: auto; }
 .tabbar__beside .icon { width: 20px; height: 20px; }
 .tabbar__beside--back { background: var(--surface); color: var(--ink); }
 .tabbar__beside--back .icon { width: 24px; height: 24px; }
@@ -1224,7 +1229,7 @@ body:has(.chips:not([hidden]) + .list) .header::after { bottom: 0; background: v
 /* In place of the bottom bar where one thing comes next: one large red button with the amount */
 .paybar { position: fixed; inset: auto 0 calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 4; display: grid; max-width: 600px; margin: 0 auto; padding: var(--space-3) var(--gutter) 0; pointer-events: none; } /* it stands above the bottom edge, so that Safari finds the strip there (.ground) */
 .paybar > * { pointer-events: auto; }
-.paybar .button { min-height: 56px; box-shadow: 0 8px 20px -8px rgb(143 21 7 / 0.5); font-size: var(--text-title); }
+.paybar .button { min-height: 56px; box-shadow: 0 3px 8px rgb(143 21 7 / 0.3); font-size: var(--text-title); }
 
 /* ---------- Checkout: where the visitor is, then one card for each question ---------- */
 
